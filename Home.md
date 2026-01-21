@@ -43,17 +43,17 @@ Esta seção detalha os atributos de cada classe, incluindo tipo de dado, descri
 |Servidor|siape|string(50)|Identificação do servidor.|Obrigatório, Único, Chave prímaria|
 ||Cargo|string(70)|Cargo em que o servidor está vinculado.|Obrigatório, Chave estrangeira de curso|
 ||||||
-|Curso|nome|string(70)|Nome do curso cadastrado.|Obrigatório|
-||Coordenador|string(100)|Nome do servidor responsável pela coordenação do curso.|Obrigatório, Único|
-||Lista de professores|lista()|Lista de professores pertencentes ao curso.|Obrigatório|
-||Lista de turmas|lista()|Lista de turmas em que cursa o curso.|Obrigatório|
+|Curso| nome |string(70)|Nome do curso cadastrado.|Obrigatório|
+||Coordenador |string(100)|Nome do servidor responsável pela coordenação do curso.|Obrigatório, Único|
+||Lista de professores |lista()|Lista de professores pertencentes ao curso.|Obrigatório|
+||Lista de turmas |lista()|Lista de turmas em que cursa o curso.|Obrigatório|
 ||||||
 |Infração|nome do aluno|string(100)|Nome do aluno para ciência de quem ocasionou a infração.|Obrigatório|
 ||Matricula|string(50)|Número da matricula do aluno.|Obrigatório, Único|
 ||Curso|string(50)|Nome do curso do infrator|chave estrangeira|
 ||Tipo|string(50)|Tipo de infração pelo grau (simples, grave, gravissíma).|Obrigatório|
 ||Causa|string(200)|Descrição da causa da infração, uma descrição da mesma.|Obrigatório|
-||Data/Hora|int|Data e hora do ocorrido.|Obrigatório|
+||Data e Hora|string(50)|Data e hora do ocorrido.|Obrigatório|
 ||Penalidade|Penalidade|Recebe a penalidade como complemento de qual advertencia o aluno sofrerá.|Obrigatório, chave estrangeira|
 ||||||
 |Penalidade|Advertencia|string(70)|Tipo de advertencia aplicada.|Obrigatório|
@@ -64,12 +64,12 @@ Esta seção detalha os atributos de cada classe, incluindo tipo de dado, descri
 |ID da assinatura|int|Número identificador da assinatura.|Obrigatório, Único|
 ||||||
 |Notificação|Descrição|string(200)|Recebe a descrição de infração e notifica alunos e responsáveis.|chave estrangeira|
-|Data/Hora|string|data/Hora da notificação|obrigatório|
+|Data e Hora|string(50)|data/Hora da notificação|obrigatório|
 |Infração|Infração|Recebe a infração e as demais caracteristicas e as envia, em um "pacote".|Chave estrangeira|
 ||||||
 |Reincidência|Matricula|Matricula|Recebe a matricula do aluno para armazenar seu histórico.|Chave estrangeira|
 ||Histórico de reincidência|lista()|Armazena o histórico de reincidência do aluno, dados vindos de infração.|Obrigatório|
 ||Descrição|string(100)|Breve descrição do servidor sobre as reincidências do aluno.|Obrigatório|
 ||Gravidade|string(50)|Gravidade das Reincidências, esta definida por meio de repetições da mesma atividade classificadas por grave, gravissíma.|Obrigatório|
-||Data/Hora|int|Data e Hora em que o caso de Reincidência ocorreu.|Obrigatório| 
+||Data e Hora|int|Data e Hora em que o caso de Reincidência ocorreu.|Obrigatório| 
 ||||||### # 
