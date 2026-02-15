@@ -4,8 +4,7 @@ O modelo de diagrama de classes foi projetado para representar as principais ent
 # 2. Diagrama de Classes
 O diagrama abaixo oferece uma representação visual do modelo.
 
-<img width="700" height="896" alt="image" src="https://github.com/user-attachments/assets/87fc817f-fd17-4667-8a1c-e79c94377bb3" />
-
+<img width="768" height="896" alt="image" src="https://github.com/user-attachments/assets/7261f08a-29a7-42c0-ba9c-b01852d87d93" />
 
 # 3. Catálogo de Classes
 A seguir, uma descrição detalhada de cada classe, suas responsabilidades e atributos principais.
@@ -17,11 +16,12 @@ A seguir, uma descrição detalhada de cada classe, suas responsabilidades e atr
 |Responsável|Subclasse de pessoa que representa o Responsável do estudante (Aluno).|Matricula (Aluno), Parentesco.|
 |Servidor|Subclasse de pessoa. Representa o Servidor (Coordenação, Direção de ensino, professor, Direção geral etc.) da instituição.|Siape, Cargo.|
 |Curso|Classe que armazena dados gerais do curso.|Nome, Coordenador, Lista de professores, Lista de turmas.|
-|Infração|Classe que registra infrações aplicadas a determinado aluno.| Nome do aluno, Matricula, Curso, Tipo, Causa, Data/Hora, Penalidade.|
-|Penalidade|Classe responsável por representar o tipo e grau de penalidade sofrido pelo aluno.|Advertência, Descrição, Assinatura.|
+|Infração|Classe que registra infrações aplicadas a determinado aluno.| Nome do aluno, Matricula, Curso, Tipo, Penalidade.|
+|Tipo Infração|Classe que registra os tipos pré-determinados de infrações.| ID_Infração, Tipo, Causa, data/hora.|
+|Penalidade|Classe responsável por representar o tipo e grau de penalidade sofrido pelo aluno.|Advertência, Descrição, Status, Prazo, Assinatura.|
 |Assinatura|Classe responsável por registrar se o aluno e o responsável tiveram ciência da infração cometida.|Assinatura, ID da assinatura.|
 |Notificação|Classe que tem o objetivo de armazenar e enviar dados, notificando o responsável e o aluno sobre a infração e seus processos (Penalidade, Assinatura).|Descrição, Data, Infração.|
-|Reincidência|classe que armazena o número de reincidências cometidas, funcionando como um de histórico do aluno.|Matricula, Historico de reincidência, Descrição, Gravidade, Data/Hora.|
+|Reincidência|classe que armazena o número de reincidências cometidas, funcionando como um de histórico do aluno.|Matrícula, Historico de reincidência, Descrição, Gravidade, Data/Hora.|
 
 # 4. Dicionário de Dados
 Esta seção detalha os atributos de cada classe, incluindo tipo de dado, descrição e regras de negócio.
@@ -32,40 +32,40 @@ Esta seção detalha os atributos de cada classe, incluindo tipo de dado, descri
 ||email|String(100)|Email para login e notificações.|Obrigatório,Único|
 ||senha|String(10)|Senha para acesso ao sistema.|Obrigatorio, Único|
 ||telefone|int|Número telefone para comunicação por parte dos Servidores.|Obrigatório|
-||CPF|int|Número CPF do usuário para cadastro.|Obrigatório, Único|
-||Data de nascimento|int|Data de nascimento do usuário.|Obrigatorio, Único|
+||CPF|int|Número CPF do usuário para cadastro.|Chave primária|
+||Data de nascimento|String(20)|Data de nascimento do usuário.|Obrigatorio, Único|
 ||||||
 |Aluno|matricula|String(50)|Matrícula única do aluno.|Chave primária|
 ||Curso|chave estrangeira|Curso que que o aluno frequenta.|Chave estrangeira|
 ||Reincidência|chave estrangeira|Histórico de reincidência do aluno.|chave estrangeira|
 ||||||
-|Responsável|matricula|É liga responsável ao Aluno.|Chave estrangeira, Obrigatório, Único|
-|Parentesco|string(50)|Define o parentesco do aluno, a qual o responsável tem responsabilidade.|Obrigatório,Único|
+|Responsável|ID Responsável|identificador de responsável.|Chave primária|
+||matricula|liga responsável ao Aluno.|Chave estrangeira|
+||Parentesco|string(50)|Define o parentesco do aluno, a qual o responsável tem responsabilidade.|Obrigatório|
 ||||||
-|Servidor|siape|string(50)|Identificação do servidor.|Obrigatório, Único, Chave prímaria|
-||Cargo|string(70)|Cargo em que o servidor está vinculado.|Obrigatório, Chave estrangeira de curso|
+|Servidor|siape|string(50)|Identificação do servidor.| Chave prímaria|
+||Cargo|Chave estrangeira (Curso)|Cargo em que o servidor está vinculado.|Chave estrangeira|
 ||||||
 |Curso| nome |string(70)|Nome do curso cadastrado.|Obrigatório|
 ||Coordenador |string(100)|Nome do servidor responsável pela coordenação do curso.|Obrigatório, Único|
 ||Lista de professores |lista()|Lista de professores pertencentes ao curso.|Obrigatório|
 ||Lista de turmas |lista()|Lista de turmas em que cursa o curso.|Obrigatório|
 ||||||
-|Infração|nome do aluno|string(100)|Nome do aluno para ciência de quem ocasionou a infração.|Obrigatório|
+|Infração|ID_infração|int|Identificador da infração.|Chave primária|
+||nome do aluno|string(100)|Nome do aluno para ciência de quem ocasionou a infração.|Obrigatório|
 ||Matricula|string(50)|Número da matricula do aluno.|Obrigatório, Único|
 ||Curso|string(50)|Nome do curso do infrator|chave estrangeira|
-||Tipo|string(50)|Tipo de infração pelo grau (simples, grave, gravissíma).|Obrigatório|
-||Causa|string(200)|Descrição da causa da infração, uma descrição da mesma.|Obrigatório|
-||Data e Hora|string(50)|Data e hora do ocorrido.|Obrigatório|
-||Penalidade|Penalidade|Recebe a penalidade como complemento de qual advertencia o aluno sofrerá.|Obrigatório, chave estrangeira|
+||Tipo|chave estrangeira (Tipo Infração|Tipo de infração pelo grau (simples, grave, gravissíma).|Chave estrangeira|
+||Penalidade|chave estrangeira (Penalidade)|Recebe a penalidade como complemento de qual advertencia o aluno sofrerá.|chave estrangeira|
 ||||||
 |Penalidade|Advertencia|string(70)|Tipo de advertencia aplicada.|Obrigatório|
-||Descrição|string(100)|breve descrição de o porque o aluno recebe tal penalidade.|Obrigatório|
-||Assinatura|Assinatura|Recebe Assinatura da ciência do aluno e responsável.|chave estrangeira|
+||Descrição|string(200)|breve descrição de o porque o aluno recebe tal penalidade.|Obrigatório|
+||Assinatura|chave estrangeira (Assinatura)|Recebe Assinatura da ciência do aluno e responsável.|chave estrangeira|
 ||||||
 |Assinatura|booleano|Recebe a assinatura (Ciência) do aluno e responsável.|Chave estrangeira|
-|ID da assinatura|int|Número identificador da assinatura.|Obrigatório, Único|
+|ID da assinatura|int|Número identificador da assinatura.|Chave primária|
 ||||||
-|Notificação|Descrição|string(200)|Recebe a descrição de infração e notifica alunos e responsáveis.|chave estrangeira|
+|Notificação|Descrição|string(200)|Recebe a descrição de infração e notifica alunos e responsáveis.|Obrigatório|
 |Data e Hora|string(50)|data/Hora da notificação|obrigatório|
 |Infração|Infração|Recebe a infração e as demais caracteristicas e as envia, em um "pacote".|Chave estrangeira|
 ||||||
