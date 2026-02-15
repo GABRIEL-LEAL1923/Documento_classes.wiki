@@ -4,6 +4,7 @@ O modelo de diagrama de classes foi projetado para representar as principais ent
 # 2. Diagrama de Classes
 O diagrama abaixo oferece uma representação visual do modelo.
 
+<img width="700" height="896" alt="image" src="https://github.com/user-attachments/assets/87fc817f-fd17-4667-8a1c-e79c94377bb3" />
 
 
 # 3. Catálogo de Classes
